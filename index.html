@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favorita Express — Diagnóstico Estratégico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- PARTICLE CANVAS -->
+  <canvas id="particles"></canvas>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="logo-slot">
+          <span class="logo-hat">🎩</span>
+          <span class="nav-brand">FAVORITA <span class="brand-accent">EXPRESS</span></span>
+        </div>
+      </div>
+      <div class="nav-label">
+        <span class="label-dot"></span>
+        Diagnóstico Estratégico Exclusivo
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1 — HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-content">
+
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        DIAGNÓSTICO PERSONALIZADO · UMUARAMA · 2025
+      </div>
+
+      <div class="hero-logo-area reveal">
+        <div class="logo-frame">
+          <span class="logo-icon">🎩</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title reveal">
+        <span class="title-sub">FAVORITA EXPRESS</span>
+        <span class="title-main">Diagnóstico Estratégico<br />de Crescimento</span>
+      </h1>
+
+      <p class="hero-formula reveal">
+        <span class="formula-label">A fórmula do seu faturamento</span>
+        <span class="formula">
+          <span class="f-var">DEMANDA</span>
+          <span class="f-op">×</span>
+          <span class="f-var">TICKET MÉDIO</span>
+          <span class="f-op">×</span>
+          <span class="f-var">RECORRÊNCIA</span>
+          <span class="f-op">×</span>
+          <span class="f-var">DIAS ABERTOS</span>
+          <span class="f-op">=</span>
+          <span class="f-result">FATURAMENTO</span>
+        </span>
+        <span class="formula-sub">Cada variável abaixo do potencial é dinheiro deixado na mesa.</span>
+      </p>
+
+      <button class="cta-btn primary reveal" onclick="scrollToSection('math')">
+        <span class="btn-text">Visualizar Diagnóstico</span>
+        <span class="btn-arrow">↓</span>
+      </button>
+
+    </div>
+    <div class="hero-scroll-hint">
+      <span>role para baixo</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2 — MATH ANALYSIS
+  ══════════════════════════════════════════ -->
+  <section class="section math-section" id="math">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">ANÁLISE MATEMÁTICA ATUAL</div>
+        <h2 class="section-title">O que os números dizem <em>hoje</em></h2>
+        <p class="section-sub">Estimativa baseada nas condições atuais da operação</p>
+      </div>
+
+      <div class="math-grid reveal">
+        <div class="math-card">
+          <div class="math-icon">📦</div>
+          <div class="math-label">Pedidos / dia (est.)</div>
+          <div class="math-value" data-target="18" data-suffix="">18</div>
+        </div>
+        <div class="math-op">×</div>
+        <div class="math-card highlight">
+          <div class="math-icon">💰</div>
+          <div class="math-label">Ticket Médio</div>
+          <div class="math-value" data-target="70" data-prefix="R$">R$ 70</div>
+        </div>
+        <div class="math-op">×</div>
+        <div class="math-card">
+          <div class="math-icon">🔄</div>
+          <div class="math-label">Recorrência / mês</div>
+          <div class="math-value" data-target="1.3" data-suffix="x">1.3x</div>
+        </div>
+        <div class="math-op">×</div>
+        <div class="math-card">
+          <div class="math-icon">📅</div>
+          <div class="math-label">Dias abertos / mês</div>
+          <div class="math-value" data-target="26" data-suffix="">26</div>
+        </div>
+      </div>
+
+      <div class="math-result reveal">
+        <div class="result-label">Faturamento Mensal Estimado Atual</div>
+        <div class="result-value">
+          <span class="result-prefix">R$</span>
+          <span class="result-number" id="currentRevenue">42.588</span>
+        </div>
+        <div class="result-note">*Estimativa · premissas conservadoras baseadas no perfil da operação</div>
+      </div>
+
+      <div class="math-chart-wrap reveal">
+        <canvas id="currentChart" height="120"></canvas>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3 — 3X DIAGNOSTIC
+  ══════════════════════════════════════════ -->
+  <section class="section diagnostic-section" id="diagnostic">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">DIAGNÓSTICO 3X</div>
+        <h2 class="section-title">Onde estão as <em>alavancas</em> de crescimento</h2>
+        <p class="section-sub">Análise individualizada de cada variável da fórmula</p>
+      </div>
+
+      <!-- TICKET MÉDIO -->
+      <div class="diag-block reveal" data-block="ticket">
+        <div class="diag-header">
+          <div class="diag-icon-wrap ticket">
+            <span class="diag-icon">💳</span>
+          </div>
+          <div class="diag-title-wrap">
+            <div class="diag-tag">VARIÁVEL 01</div>
+            <h3 class="diag-title">Ticket Médio</h3>
+            <div class="diag-current">Atual estimado: <strong>R$ 70</strong></div>
+          </div>
+          <div class="diag-impact">
+            <div class="impact-label">Potencial de melhoria</div>
+            <div class="impact-bar-wrap">
+              <div class="impact-bar" data-width="75"></div>
+            </div>
+            <div class="impact-pct">+25%</div>
+          </div>
+        </div>
+        <div class="diag-body">
+          <div class="diag-col">
+            <div class="diag-problem">
+              <div class="prob-title"><span class="prob-icon">⚠️</span> Falhas Identificadas</div>
+              <ul class="prob-list">
+                <li>Cardápio digital genérico — sem identidade ou sensação premium</li>
+                <li>Combos e promoções "enterrados" em subcategorias sem apelo visual</li>
+                <li>Nenhum direcionamento do cliente — o sistema apenas lista opções</li>
+                <li>Zero sugestões complementares ao selecionar um produto</li>
+                <li>Ausência de técnicas de ancoragem de preço ou upsell estruturado</li>
+              </ul>
+            </div>
+          </div>
+          <div class="diag-col">
+            <div class="diag-opportunity">
+              <div class="opp-title"><span class="opp-icon">🎯</span> Oportunidade Estratégica</div>
+              <ul class="opp-list">
+                <li>Cardápio com hierarquia visual que destaca produtos de maior margem</li>
+                <li>Sugestões automáticas de complemento (bebidas, bordas, sobremesas)</li>
+                <li>Combos âncora que elevam o ticket percebido</li>
+                <li>Gatilhos visuais de valor: fotos premium, descrições que vendem</li>
+              </ul>
+              <div class="opp-impact-box">
+                <span class="oib-label">Impacto estimado no faturamento:</span>
+                <span class="oib-value">+R$ 10.647 / mês</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEMANDA -->
+      <div class="diag-block reveal" data-block="demand">
+        <div class="diag-header">
+          <div class="diag-icon-wrap demand">
+            <span class="diag-icon">📡</span>
+          </div>
+          <div class="diag-title-wrap">
+            <div class="diag-tag">VARIÁVEL 02</div>
+            <h3 class="diag-title">Demanda</h3>
+            <div class="diag-current">Status: <strong>Investimento ativo · baixa eficiência</strong></div>
+          </div>
+          <div class="diag-impact">
+            <div class="impact-label">Potencial de melhoria</div>
+            <div class="impact-bar-wrap">
+              <div class="impact-bar" data-width="85"></div>
+            </div>
+            <div class="impact-pct">+35%</div>
+          </div>
+        </div>
+        <div class="diag-body">
+          <div class="diag-col">
+            <div class="diag-problem">
+              <div class="prob-title"><span class="prob-icon">⚠️</span> Falhas Identificadas</div>
+              <ul class="prob-list">
+                <li><strong>4 anúncios ativos com o mesmo roteiro</strong> — variação apenas na imagem</li>
+                <li>Mesma promessa genérica: "melhores pizzas da cidade" — sem oferta concreta</li>
+                <li>Sem urgência real, sem diferencial claro, sem prova social</li>
+                <li>Isso não é teste estratégico — é repetição estética</li>
+                <li>Resultado: menor clique, menor conversão, <strong>maior custo por pedido</strong></li>
+              </ul>
+            </div>
+          </div>
+          <div class="diag-col">
+            <div class="diag-opportunity">
+              <div class="opp-title"><span class="opp-icon">🎯</span> Oportunidade Estratégica</div>
+              <ul class="opp-list">
+                <li>Testes A/B com criativos Food Porn de alto impacto visual</li>
+                <li>Oferta específica com prazo — cria urgência real</li>
+                <li>Prova social: avaliações e volume de pedidos como gatilho</li>
+                <li>Diferencial real da marca como âncora criativa</li>
+                <li>Transformar tráfego pago de "presença" em máquina de pedidos</li>
+              </ul>
+              <div class="opp-impact-box">
+                <span class="oib-label">Impacto estimado no faturamento:</span>
+                <span class="oib-value">+R$ 14.906 / mês</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECORRÊNCIA -->
+      <div class="diag-block reveal" data-block="recurrence">
+        <div class="diag-header">
+          <div class="diag-icon-wrap recurrence">
+            <span class="diag-icon">🔁</span>
+          </div>
+          <div class="diag-title-wrap">
+            <div class="diag-tag">VARIÁVEL 03</div>
+            <h3 class="diag-title">Recorrência & LTV</h3>
+            <div class="diag-current">Status: <strong>Modelo baseado em promoções de preço</strong></div>
+          </div>
+          <div class="diag-impact">
+            <div class="impact-label">Potencial de melhoria</div>
+            <div class="impact-bar-wrap">
+              <div class="impact-bar" data-width="90"></div>
+            </div>
+            <div class="impact-pct">+60%</div>
+          </div>
+        </div>
+        <div class="diag-body">
+          <div class="diag-col">
+            <div class="diag-problem">
+              <div class="prob-title"><span class="prob-icon">⚠️</span> Falhas Identificadas</div>
+              <ul class="prob-list">
+                <li>Promoções de preço geram volume mas <strong>destroem ticket médio</strong></li>
+                <li>Faturamento imprevisível — depende de dias fracos e desconto</li>
+                <li>Nenhum motivo evidente para voltar à Favorita ao invés do concorrente</li>
+                <li>Todos brigam pelo mesmo cliente, pelo mesmo argumento: <strong>preço</strong></li>
+              </ul>
+              <div class="prob-evidence">
+                <div class="evidence-label">Exemplo de dependência de preço:</div>
+                <img src="promo-pizza.png" alt="Promoção Pizza 59 reais" class="evidence-img">
+                <p class="evidence-desc">Abaixa-se drasticamente o preço para tentar atrair demanda em dias fracos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="diag-col">
+            <div class="diag-opportunity">
+              <div class="opp-title"><span class="opp-icon">🎯</span> Oportunidade Estratégica</div>
+              <ul class="opp-list">
+                <li>Sistema white-label com patentes Bronze → Prata → Ouro</li>
+                <li>Cada nível com benefícios exclusivos — cliente quer evoluir</li>
+                <li>Conexão emocional com a marca: o cliente vira fã</li>
+                <li>Faturamento previsível sem precisar baixar preço</li>
+                <li>Clientes em apologia tornam-se máquina de indicação</li>
+              </ul>
+              <div class="opp-impact-box">
+                <span class="oib-label">Impacto estimado no faturamento:</span>
+                <span class="oib-value">+R$ 25.553 / mês</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4 — GROWTH PROJECTION
+  ══════════════════════════════════════════ -->
+  <section class="section projection-section" id="projection">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">PROJEÇÃO DE CRESCIMENTO</div>
+        <h2 class="section-title">O que muda quando a <em>estratégia</em> está certa</h2>
+        <p class="section-sub">Simulação com otimização das três variáveis da fórmula</p>
+      </div>
+
+      <div class="projection-compare reveal">
+        <div class="proj-card before">
+          <div class="proj-label">CENÁRIO ATUAL</div>
+          <div class="proj-metrics">
+            <div class="proj-row"><span>Pedidos / dia</span><strong>18</strong></div>
+            <div class="proj-row"><span>Ticket médio</span><strong>R$ 70</strong></div>
+            <div class="proj-row"><span>Recorrência</span><strong>1.3×</strong></div>
+            <div class="proj-row"><span>Dias / mês</span><strong>26</strong></div>
+          </div>
+          <div class="proj-total">
+            <div class="proj-total-label">Faturamento mensal</div>
+            <div class="proj-total-value before-value">R$ 42.588</div>
+          </div>
+        </div>
+
+        <div class="proj-arrow">
+          <div class="arrow-line"></div>
+          <div class="arrow-badge">+98%</div>
+        </div>
+
+        <div class="proj-card after">
+          <div class="proj-label">CENÁRIO OTIMIZADO</div>
+          <div class="proj-metrics">
+            <div class="proj-row improved"><span>Pedidos / dia</span><strong>24 <em>↑</em></strong></div>
+            <div class="proj-row improved"><span>Ticket médio</span><strong>R$ 87 <em>↑</em></strong></div>
+            <div class="proj-row improved"><span>Recorrência</span><strong>2.1× <em>↑</em></strong></div>
+            <div class="proj-row"><span>Dias / mês</span><strong>26</strong></div>
+          </div>
+          <div class="proj-total">
+            <div class="proj-total-label">Faturamento mensal</div>
+            <div class="proj-total-value after-value" id="projRevenue">R$ 84.672</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-chart-wrap reveal">
+        <canvas id="projChart" height="180"></canvas>
+      </div>
+
+      <div class="proj-disclaimer reveal">
+        Projeção baseada em benchmarks do setor de delivery. Resultados variam conforme execução e contexto de mercado.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 5 — INFRASTRUCTURE
+  ══════════════════════════════════════════ -->
+  <section class="section infra-section" id="infrastructure">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">INFRAESTRUTURA RECOMENDADA</div>
+        <h2 class="section-title">Os pilares que transformam a operação</h2>
+        <p class="section-sub">Selecionados exclusivamente com base no diagnóstico da Favorita Express</p>
+      </div>
+
+      <div class="infra-grid">
+
+        <div class="infra-card reveal" data-delay="0">
+          <div class="infra-number">01</div>
+          <div class="infra-icon-wrap">
+            <span class="infra-icon">📋</span>
+          </div>
+          <h4 class="infra-title">Cardápio Estratégico Dinâmico</h4>
+          <div class="infra-media">
+            <video
+              src="https://mhonpvgdklrapcdfovmv.supabase.co/storage/v1/object/public/video%20burguer/Untitled%20folder/video%20sem%20tit.mp4"
+              autoplay loop muted playsinline controls controlsList="nodownload noplaybackrate"
+              class="infra-video"></video>
+          </div>
+          <p class="infra-desc">O cliente não apenas escolhe, ele é <strong>conduzido</strong>. O sistema sugere o
+            acompanhamento perfeito no momento de maior desejo, elevando o valor de cada pedido sem esforço da equipe.
+          </p>
+          <div class="infra-benefit">
+            <div class="ben-item"><span class="ben-icon">↑</span> <strong>Ganho:</strong> Aumento automático de 22% no
+              ticket médio.</div>
+            <div class="ben-item"><span class="ben-icon">↓</span> <strong>Sem ele:</strong> O cliente pede apenas o
+              básico e você perde a chance de lucrar mais.</div>
+          </div>
+          <div class="infra-impact">
+            <span class="infra-impact-label">Impacto direto em</span>
+            <div class="infra-tags">
+              <span class="itag ticket">Ticket Médio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="infra-card reveal" data-delay="100">
+          <div class="infra-number">02</div>
+          <div class="infra-icon-wrap">
+            <span class="infra-icon">🤖</span>
+          </div>
+          <h4 class="infra-title">Agente Vendedor no WhatsApp</h4>
+          <div class="infra-media">
+            <video
+              src="https://mhonpvgdklrapcdfovmv.supabase.co/storage/v1/object/public/video%20burguer/Untitled%20folder/0220.mp4"
+              autoplay loop muted playsinline controls controlsList="nodownload noplaybackrate"
+              class="infra-video"></video>
+          </div>
+          <p class="infra-desc">Diferente de um "bot de botões", este agente <strong>vende</strong>. Ele entende a
+            dúvida do cliente, recomenda o melhor combo e recupera carrinhos abandonados de forma humana e persuasiva.
+          </p>
+          <div class="infra-benefit">
+            <div class="ben-item"><span class="ben-icon">↑</span> <strong>Ganho:</strong> Conversão de 85% dos contatos
+              em pedidos reais.</div>
+            <div class="ben-item"><span class="ben-icon">↓</span> <strong>Sem ele:</strong> Sua equipe gasta tempo
+              "tirando pedido" e clientes indecisos vão embora.</div>
+          </div>
+          <div class="infra-impact">
+            <span class="infra-impact-label">Impacto direto em</span>
+            <div class="infra-tags">
+              <span class="itag ticket">Ticket Médio</span>
+              <span class="itag demand">Demanda</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="infra-card reveal" data-delay="200">
+          <div class="infra-number">03</div>
+          <div class="infra-icon-wrap">
+            <span class="infra-icon">🎬</span>
+          </div>
+          <h4 class="infra-title">Tráfego Pago Food Porn</h4>
+          <p class="infra-desc">Cria o desejo imediato. Anúncios estruturados para parar o scroll e fazer o cliente
+            sentir o sabor da pizza pela tela, gerando um fluxo ininterrupto de novos pedidos qualificados.</p>
+          <div class="infra-benefit">
+            <div class="ben-item"><span class="ben-icon">↑</span> <strong>Ganho:</strong> Redução de 40% no custo por
+              aquisição de cliente.</div>
+            <div class="ben-item"><span class="ben-icon">↓</span> <strong>Sem ele:</strong> Dinheiro desperdiçado em
+              anúncios genéricos que ninguém clica.</div>
+          </div>
+          <div class="infra-impact">
+            <span class="infra-impact-label">Impacto direto em</span>
+            <div class="infra-tags">
+              <span class="itag demand">Demanda</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="infra-card reveal" data-delay="300">
+          <div class="infra-number">04</div>
+          <div class="infra-icon-wrap">
+            <span class="infra-icon">🏅</span>
+          </div>
+          <h4 class="infra-title">Sistema White-Label com Gamificação</h4>
+          <div class="infra-media">
+            <img src="whitelabel.png" alt="Sistema White Label Gamificado" class="infra-img">
+          </div>
+          <p class="infra-desc">O cliente joga para ganhar. Ao subir de patente (Prata, Ouro), ele desbloqueia a
+            sensação de exclusividade, criando um vício positivo em comprar sempre na Favorita Express.</p>
+          <div class="infra-benefit">
+            <div class="ben-item"><span class="ben-icon">↑</span> <strong>Ganho:</strong> LTV 3x maior; o cliente volta
+              por status, não por preço.</div>
+            <div class="ben-item"><span class="ben-icon">↓</span> <strong>Sem ele:</strong> Você fica refém de dar
+              desconto para o cliente não ir pro concorrente.</div>
+          </div>
+          <div class="infra-impact">
+            <span class="infra-impact-label">Impacto direto em</span>
+            <div class="infra-tags">
+              <span class="itag recurrence">Recorrência</span>
+              <span class="itag ticket">Ticket Médio</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- LOYALTY TIERS -->
+      <div class="loyalty-section reveal">
+        <div class="loyalty-label">Sistema de Patentes · Favorita Express</div>
+        <div class="loyalty-tiers">
+          <div class="tier bronze">
+            <div class="tier-icon">🥉</div>
+            <div class="tier-name">Bronze</div>
+            <div class="tier-desc">Acesso inicial · benefícios de entrada</div>
+          </div>
+          <div class="tier-arrow">→</div>
+          <div class="tier silver">
+            <div class="tier-icon">🥈</div>
+            <div class="tier-name">Prata</div>
+            <div class="tier-desc">Vantagens exclusivas · sem desconto de preço</div>
+          </div>
+          <div class="tier-arrow">→</div>
+          <div class="tier gold">
+            <div class="tier-icon">🥇</div>
+            <div class="tier-name">Ouro</div>
+            <div class="tier-desc">Experiência VIP · cliente vira embaixador</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 6 — CLOSING
+  ══════════════════════════════════════════ -->
+  <section class="section closing-section" id="closing">
+    <div class="closing-bg"></div>
+    <div class="container closing-content">
+
+      <div class="closing-formula reveal">
+        <span class="cf-var">DEMANDA</span>
+        <span class="cf-op">×</span>
+        <span class="cf-var">TICKET</span>
+        <span class="cf-op">×</span>
+        <span class="cf-var">RECORRÊNCIA</span>
+        <span class="cf-op">×</span>
+        <span class="cf-var">DIAS</span>
+        <span class="cf-op">=</span>
+        <span class="cf-result">CRESCIMENTO</span>
+      </div>
+
+      <h2 class="closing-title reveal">
+        Crescimento não é sorte.<br />
+        <span class="closing-accent">É engenharia.</span>
+      </h2>
+
+      <p class="closing-text reveal">
+        A Favorita Express tem os ingredientes certos. O que falta é uma estrutura estratégica que transforme operação
+        em resultado previsível. Cada variável tem solução. Cada solução tem impacto mensurável.
+      </p>
+
+      <div class="closing-stats reveal">
+        <div class="cstat">
+          <div class="cstat-value">+98%</div>
+          <div class="cstat-label">Potencial de crescimento<br />no faturamento</div>
+        </div>
+        <div class="cstat-divider"></div>
+        <div class="cstat">
+          <div class="cstat-value">4</div>
+          <div class="cstat-label">Pilares estratégicos<br />identificados</div>
+        </div>
+        <div class="cstat-divider"></div>
+        <div class="cstat">
+          <div class="cstat-value">3×</div>
+          <div class="cstat-label">Variáveis otimizáveis<br />simultaneamente</div>
+        </div>
+      </div>
+
+      <button class="cta-btn final reveal" onclick="openMeeting()">
+        <span class="btn-text">Agendar Reunião Estratégica</span>
+        <span class="btn-icon">→</span>
+      </button>
+
+      <div class="closing-note reveal">
+        Diagnóstico exclusivo · Favorita Express · Umuarama · 2025
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-brand">🎩 FAVORITA EXPRESS</span>
+      <span class="footer-sep">·</span>
+      <span class="footer-copy">Diagnóstico Estratégico de Crescimento</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
